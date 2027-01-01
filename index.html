@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreeSideNomad: ten sites to open</title>
+<meta name="description" content="Games, rides and tools for banking and data, all running in your browser.">
+<meta name="theme-color" content="#FFC61A">
+<link rel="canonical" href="https://freesidenomad.github.io/pages/">
+<meta property="og:title" content="FreeSideNomad: ten sites to open">
+<meta property="og:description" content="Games, rides and tools for banking and data, all running in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freesidenomad.github.io/pages/">
+<meta property="og:image" content="https://freesidenomad.github.io/pages/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%23FFC61A' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23005C3C' d='M2 0h2v2H2z'/%3E%3Cpath fill='%23FF5A1F' d='M0 2h2v2H0z'/%3E%3Cpath fill='%231E3FAE' d='M2 2h2v2H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}
+html{background:#FFC61A;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.42 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(1.25rem,2vw,2.25rem)}
+
+/* Wall: rows of blocks that touch. The block you point at takes room from its neighbours. */
+.row{display:flex;min-height:max(27.5rem,54svh)}
+.row:first-child{min-height:max(29rem,64svh)}
+.mast,.block{position:relative;flex:1 1 0;min-width:0;padding:var(--pad);overflow:hidden;isolation:isolate}
+.block{display:block;background:var(--bg);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:flex-grow .55s var(--ease),filter .3s}
+.row:first-child .block{flex-grow:1.35}
+
+h1,h2{font-family:Anybody,Impact,sans-serif;font-weight:850;font-stretch:62%;line-height:.92;letter-spacing:-.012em;white-space:nowrap}
+h2{font-size:clamp(2.6rem,4.1vw,5.2rem);transition:font-stretch .55s var(--ease)}
+.row:first-child h2{font-size:clamp(3rem,5.6vw,7.4rem)}
+h1 span,h2 span{display:block}
+.block p{margin-top:.9rem;width:min(21.5rem,100%)}
+
+.mast{background:#FFC61A;color:#000;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+h1{font-size:clamp(4.4rem,9.4vw,12.5rem);line-height:.83;font-weight:900;font-stretch:100%;animation:stretch 1.1s var(--ease) backwards;transition:font-stretch .55s var(--ease)}
+@keyframes stretch{from{font-stretch:50%}}
+.mast p{font-size:clamp(1.15rem,1.5vw,1.5rem);line-height:1.3;max-width:25em;font-weight:600;text-wrap:balance}
+
+/* Scenes stand on the bottom edge and may grow up behind the text area. */
+.block svg{position:absolute;left:0;bottom:0;width:100%;height:46%;overflow:visible;z-index:-1}
+.block svg *{transform-box:fill-box}
+.block svg .v{transform-box:view-box}
+
+/* Highlight */
+.live h2{font-stretch:112%}
+.block:focus-visible{outline:5px solid var(--ink);outline-offset:-11px}
+@media (hover:hover){
+  .wall:has(.block.live) .block:not(.live){filter:brightness(.7) saturate(.85)}
+}
+@media (min-width:1000px){
+  .row .block.live{flex-grow:1.75}
+  .row:first-child .block.live{flex-grow:1.9}
+  .row:has(.block.live) h1{font-stretch:68%}
+}
+
+/* Opening: the block grows to fill the window, then the site loads. */
+.opening{position:fixed;z-index:10;margin:0;padding:var(--pad);transition:left .52s var(--t),top .52s var(--t),width .52s var(--t),height .52s var(--t);--t:cubic-bezier(.7,0,.15,1)}
+.opening h2{transition:font-stretch .52s var(--t),transform .52s var(--t);transform-origin:0 0}
+.opening p{transition:opacity .18s;opacity:0}
+.opening.full h2{font-stretch:125%;transform:scale(var(--grow,1.3))}
+
+/* Scene motion, only while highlighted */
+.m{transition:transform .7s var(--ease),opacity .5s}
+@media (prefers-reduced-motion:no-preference){
+  .live .dash{animation:dash .7s linear infinite}
+  .live .fall{animation:fall 1.5s cubic-bezier(.6,0,.9,.6) infinite}
+  .live .fall.b{animation-delay:-.5s}.live .fall.c{animation-delay:-1s}
+  .live .glow{animation:glow 1.1s steps(4) infinite alternate}
+  .live .glow.b{animation-delay:-.6s}.live .glow.c{animation-delay:-.9s}
+  .live .ship{animation:ship 2.4s steps(12) infinite alternate}
+  .live .spin{animation:spin .9s linear infinite;transform-origin:center}
+  .live .ride{animation:ride 3.6s linear infinite}
+  .live .draw{animation:draw 1.5s var(--ease) both}
+  .live .wave{animation:wave .5s ease-in-out infinite alternate;transform-origin:center}
+  .live .wave:nth-child(3n){animation-duration:.37s}.live .wave:nth-child(3n+1){animation-duration:.61s}
+}
+@keyframes dash{to{stroke-dashoffset:-44}}
+@keyframes fall{from{transform:translateY(-170px)}70%,to{transform:none}}
+@keyframes glow{from{opacity:.25}to{opacity:1}}
+@keyframes ship{from{transform:translate(-50px,8px)}to{transform:translate(60px,-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ride{0%{transform:translateX(0)}50%{transform:translateX(330px)}50.01%{transform:translateX(-420px)}to{transform:translateX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wave{to{transform:scaleY(.35)}}
+
+.live .drip{transform:translateY(26px)}
+.live .b1{transform:scaleY(.45)}.live .b2{transform:scaleY(1.5)}.live .b3{transform:scaleY(.7)}.live .b4{transform:scaleY(1.9)}.live .b5{transform:scaleY(1.25)}
+.bar{transform-origin:50% 100%}
+.live .file{transform:translateY(58px) rotate(0)}
+.file{transform:rotate(-7deg);transform-origin:center}
+.s1,.s3{transform-origin:50% 100%}
+.live .s1{transform:translateX(-96px) rotate(-11deg)}.live .s3{transform:translateX(96px) rotate(11deg)}
+.live .q1{transform:translate(75px,42px)}.live .q2{transform:translate(-75px,42px)}.live .q3{transform:translate(75px,-42px)}.live .q4{transform:translate(-75px,-42px)}
+.tick{opacity:0}.live .tick{opacity:1;transition-delay:.25s}
+.n2,.n3{opacity:.3}.live .n2{opacity:1;transition-delay:.12s}.live .n3{opacity:1;transition-delay:.3s}
+
+@media (max-width:999px){
+  .wall{display:grid;grid-template-columns:1fr 1fr}
+  .row{display:contents}
+  .mast{grid-column:1/-1;min-height:24rem}
+  .block{min-height:27rem}
+  h2,.row:first-child h2{font-size:clamp(2.6rem,6.2vw,3.6rem)}
+  h1{font-size:clamp(3.6rem,18vw,10rem)}
+  .live h2{font-stretch:96%}
+}
+@media (max-width:639px){
+  .wall{grid-template-columns:1fr}
+  .mast{min-height:min(25rem,70svh)}
+  .block{min-height:25.5rem}
+  h2,.row:first-child h2{font-size:clamp(2.7rem,13.2vw,4rem)}
+  .block svg{height:43%}
+  .opening.full h2,.live h2{font-stretch:92%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (forced-colors:active){.block{border:1px solid}}
+</style>
+</head>
+<body>
+<main class="wall">
+
+<div class="row">
+  <header class="mast">
+    <h1 aria-label="FreeSideNomad"><span>Free</span><span>Side</span><span>Nomad</span></h1>
+    <p>Two rides, two games and six things about banking and data. Pick a block to open it.</p>
+  </header>
+
+  <a class="block" href="/road-2027/" aria-labelledby="t1" aria-describedby="d1" style="--bg:#005C3C;--ink:#fff">
+    <h2 id="t1"><span>Road trip</span><span>2027</span></h2>
+    <p id="d1">Fly over four motorcycle routes from Johannesburg to Trafalgar in 3D, with 30 adventure riding sections marked across southern Africa.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#00714B" d="M-400 220V120L-250 60-120 130 40 40 130 95 230 10 330 92 400 50 520 125 640 55 800 130 1000 80V220Z"/>
+      <path fill="#00482F" d="M-400 220V170Q-100 110 200 150T700 130 1000 160V220Z"/>
+      <path fill="#10150F" d="M130 240C170 178 372 182 380 160S300 142 309 98L321 98C322 134 446 130 440 166S250 200 236 240Z"/>
+      <path class="dash" fill="none" stroke="#FFC61A" stroke-width="5" stroke-dasharray="24 20" d="M183 240C210 189 408 192 410 163S311 138 315 104"/>
+      <g fill="#FFC61A"><path d="M486 92h84v48h-84z"/><path d="M524 140h8v80h-8z"/></g>
+      <path fill="none" stroke="#10150F" stroke-width="7" d="M502 128c14 0 12-24 26-24s12 24 26 24"/>
+    </svg>
+  </a>
+</div>
+
+<div class="row">
+  <a class="block" href="/meltdown-132/" aria-labelledby="t2" aria-describedby="d2" style="--bg:#FF5A1F;--ink:#08282B">
+    <h2 id="t2"><span>Meltdown</span><span>132</span></h2>
+    <p id="d2">A 3D falling-block game that starts at 132 beats a minute and speeds up. Every game makes its own soundtrack, and one tag puts it on your own site.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#08282B" d="M-400 60H1000V240H-400Z"/>
+      <path class="m drip" fill="#FF5A1F" d="M-400 20H1000V78c-40 0-40 26-70 26s-30-30-70-30-40 44-76 44-30-40-64-40-30 20-62 20-36-26-70-26-30 56-62 56-28-50-60-50-34 24-64 24-30-34-62-34-30 62-60 62-26-58-58-58-34 30-66 30-36-36-72-36-36 20-70 20-40-22-70-22-34 40-70 40-34-36-74-36Z"/>
+      <g stroke="#08282B" stroke-width="3">
+        <path class="fall" fill="#FFB81C" d="M180 160h30v30h30v30h-60z"/>
+        <path class="fall b" fill="#7FE0C3" d="M270 190h120v30H270z"/>
+        <path class="fall c" fill="#4D7CFE" d="M300 130h30v30h30v30h-60z"/>
+      </g>
+    </svg>
+  </a>
+
+  <a class="block" href="/caverns-of-kolga-play/" aria-labelledby="t3" aria-describedby="d3" style="--bg:#070B26;--ink:#D9F3FF">
+    <h2 id="t3"><span>Caverns</span><span>of Kolga</span></h2>
+    <p id="d3">A pixel-art cave game. Your ship is running low on power above an ice moon, and the only help is the light of what lives in the dark below.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#2A3C78" d="M-400 220V110h460v20h40v30h40v30h60v10h180v-20h50v-40h40V120h40V90h490v130z"/>
+      <path fill="#16214E" d="M-400 220V150h410v20h60v20h50v20h280v-10h60v-30h50v-30h490v80z"/>
+      <g class="ship"><path fill="#D9F3FF" d="M270 90h60v10h20v10h-100v-10h20z"/><path fill="#FF8A3D" d="M260 110h10v10h-10zM330 110h10v10h-10z"/><path fill="#49C7F2" d="M290 80h20v10h-20z"/></g>
+      <g fill="#5CFFD1"><path class="glow" d="M130 150h10v10h-10zM140 160h10v10h-10z"/><path class="glow b" d="M420 160h10v10h-10zM410 170h20v10h-20z"/></g>
+      <g fill="#FF6FD8"><path class="glow c" d="M200 180h20v10h-20z"/><path class="glow" d="M360 180h10v10h-10zM500 110h10v10h-10z"/></g>
+      <g fill="#FFE66B"><path class="glow b" d="M70 130h10v10H70zM300 190h10v10h-10z"/></g>
+    </svg>
+  </a>
+
+  <a class="block" href="/humber-bay-ride/" aria-labelledby="t4" aria-describedby="d4" style="--bg:#8ED3F2;--ink:#082B40">
+    <h2 id="t4"><span>Humber</span><span>Bay ride</span></h2>
+    <p id="d4">Cycle Toronto’s waterfront trail over the Humber Bay Arch Bridge. Go cartoon or realistic, follow by drone, or make it rain. Best on a computer.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#2E86B5" d="M-400 185H1000V240H-400Z"/>
+      <path fill="#4FA95A" d="M-400 220V160q60-40 130-10t120-20 110 20 90 10 60 60zM1000 220V150q-60-30-130 0t-120-20-110 20-90 10-60 60z"/>
+      <g fill="none" stroke="#fff"><path stroke-width="11" d="M60 176Q300-60 540 176"/><path stroke-width="3" d="M120 126v50M170 94v82M220 72v104M270 60v116M330 60v116M380 72v104M430 94v82M480 126v50"/></g>
+      <path fill="#082B40" d="M-400 174H1000v10H-400Z"/>
+      <g class="ride"><g fill="none" stroke="#082B40" stroke-width="5">
+        <g class="spin"><circle cx="262" cy="154" r="18"/><path stroke-width="2" d="M244 154h36M262 136v36"/></g>
+        <g class="spin"><circle cx="326" cy="154" r="18"/><path stroke-width="2" d="M308 154h36M326 136v36"/></g></g>
+        <path fill="none" stroke="#FF5A1F" stroke-width="5" stroke-linejoin="round" d="M262 154l16-30h38l-26 30zM326 154l-12-38h10M274 118h12"/>
+        <path fill="none" stroke="#082B40" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M290 150l8-22-16-14 16-30 22 28"/><circle cx="305" cy="70" r="11" fill="#FF5A1F"/></g>
+    </svg>
+  </a>
+</div>
+
+<div class="row">
+  <a class="block" href="/transaction-rules-demo/" aria-labelledby="t5" aria-describedby="d5" style="--bg:#C9DCF5;--ink:#0B3557">
+    <h2 id="t5"><span>Transaction</span><span>Rules</span></h2>
+    <p id="d5">A bank account engine in your browser. Back-date a deposit, give a mortgage a payment holiday or waive a late fee, and watch what changes.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none">
+      <path fill="#fff" d="M-400 220V190H60V160h90V120h80V145h80V220Z"/>
+      <path stroke="#0B3557" stroke-width="8" d="M-400 190H60V160h90V120h80V145h80"/>
+      <path class="draw" pathLength="1" stroke-dasharray="1" stroke="#E4572E" stroke-width="8" d="M310 145V95h80V70h80V100h80V40H1000"/>
+      <circle cx="310" cy="145" r="13" fill="#E4572E"/>
+    </svg>
+  </a>
+
+  <a class="block" href="/payment-file-editor-site/" aria-labelledby="t6" aria-describedby="d6" style="--bg:#F4F7F5;--ink:#0A1F44">
+    <h2 id="t6"><span>Payment</span><span>file editor</span></h2>
+    <p id="d6">Open and edit ISO 20022 pain.001 payment files for wires and Canadian ACH. Files stay on your computer and nothing is uploaded.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="m file"><path fill="#0A1F44" d="M235 20h90l40 40v130H235z"/><path fill="#8FB4FF" d="M325 20l40 40h-40z"/><path fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M276 92l-18 18 18 18M324 92l18 18-18 18M308 84l-16 52"/></g>
+      <path fill="#2F6BFF" d="M150 150h60l20 26h140l20-26h60v90H150z"/>
+    </svg>
+  </a>
+
+  <a class="block" href="/analyst/" aria-labelledby="t7" aria-describedby="d7" style="--bg:#0F7B5F;--ink:#fff">
+    <h2 id="t7"><span>analyst</span></h2>
+    <p id="d7">The manual for an AI data analyst you run on your own machine. Load spreadsheets or connect a database, then ask in plain English and check the SQL.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#B8F2C9"><path class="m bar b1" d="M110 60h60v160h-60z"/><path class="m bar b2" d="M190 150h60v70h-60z"/><path class="m bar b3" d="M270 90h60v130h-60z"/><path class="m bar b4" d="M350 170h60v50h-60z" fill="#FFC61A"/><path class="m bar b5" d="M430 120h60v100h-60z"/></g>
+    </svg>
+  </a>
+</div>
+
+<div class="row">
+  <a class="block" href="/agentic-ai/" aria-labelledby="t8" aria-describedby="d8" style="--bg:#5B3DF5;--ink:#fff">
+    <h2 id="t8"><span>Agentic AI</span><span>briefing</span></h2>
+    <p id="d8">What AI agents change in commercial banking, and why getting it right is a leadership job. Slides, a video and audio discussions.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="m s1"><path fill="#FF8FB8" d="M200 60h200v125H200z"/><g fill="#2A1587"><path class="wave" d="M225 95h12v55h-12z"/><path class="wave" d="M249 80h12v85h-12z"/><path class="wave" d="M273 105h12v35h-12z"/><path class="wave" d="M297 85h12v75h-12z"/><path class="wave" d="M321 100h12v45h-12z"/><path class="wave" d="M345 78h12v89h-12z"/><path class="wave" d="M369 108h12v29h-12z"/></g></g>
+      <g class="m s3"><path fill="#FFC61A" d="M200 60h200v125H200z"/><path fill="#2A1587" d="M225 85h90v14h-90zM225 112h150v9H225zM225 130h130v9H225zM225 148h145v9H225z"/></g>
+      <g><path fill="#fff" d="M200 60h200v125H200z"/><path fill="#5B3DF5" d="M275 90l58 33-58 33z"/></g>
+    </svg>
+  </a>
+
+  <a class="block" href="/agentic-bank/" aria-labelledby="t9" aria-describedby="d9" style="--bg:#1E3FAE;--ink:#fff">
+    <h2 id="t9"><span>Banking</span><span>case studies</span></h2>
+    <p id="d9">Seven places an AI assistant could take over bank portal busywork, such as adding up cash held at several banks. Based on 32 sources.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="m q1" fill="#7FB2FF" d="M165 22h120v76H165z"/><path class="m q2" fill="#FF8A5C" d="M315 22h120v76H315z"/><path class="m q3" fill="#FFC61A" d="M165 106h120v76H165z"/><path class="m q4" fill="#fff" d="M315 106h120v76H315z"/>
+      <path class="m tick" fill="none" stroke="#1E3FAE" stroke-width="13" d="M272 102l20 20 38-40"/>
+    </svg>
+  </a>
+
+  <a class="block" href="/data-eng-doc/" aria-labelledby="t10" aria-describedby="d10" style="--bg:#F7A8C4;--ink:#3A0A22">
+    <h2 id="t10"><span>YAML Data</span><span>Viewer</span></h2>
+    <p id="d10">A data model you can click through. Start at a payment system and follow it down to its domains, pipelines and datasets.</p>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke="#3A0A22" stroke-width="6"><path class="m n2" d="M300 50v32M170 110V82h260v28M300 82v28"/><path class="m n3" d="M170 140v42M128 190v-20h84v20M300 140v50M430 140v42M388 190v-20h84v20"/></g>
+      <path fill="#3A0A22" d="M240 14h120v40H240z"/>
+      <path class="m n2" fill="#D9195F" d="M125 106h90v36h-90zM255 106h90v36h-90zM385 106h90v36h-90z"/>
+      <path class="m n3" fill="#fff" d="M98 188h60v40H98zM182 188h60v40h-60zM270 188h60v40h-60zM358 188h60v40h-60zM442 188h60v40h-60z"/>
+    </svg>
+  </a>
+</div>
+</main>
+
+<script>
+const blocks = [...document.querySelectorAll('.block')];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const light = el => blocks.forEach(b => b.classList.toggle('live', b === el));
+
+// Mouse and keyboard highlight the same way.
+if (matchMedia('(hover: hover)').matches) {
+  blocks.forEach(b => b.addEventListener('pointerenter', () => light(b)));
+  document.querySelector('.wall').addEventListener('pointerleave', () => light(document.activeElement.closest('.block')));
+  document.querySelector('.mast').addEventListener('pointerenter', () => light(null));
+} else {
+  // No pointer: the block crossing the middle of the screen is the highlighted one.
+  let queued = false;
+  const centre = () => {
+    queued = false;
+    const end = scrollY + innerHeight > document.documentElement.scrollHeight - 60;
+    const y = innerHeight / 2;
+    light(end ? blocks.at(-1) : blocks.findLast(b => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(centre); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  centre();
+}
+blocks.forEach(b => {
+  b.addEventListener('focus', () => { if (b.matches(':focus-visible')) light(b); });
+  b.addEventListener('blur', () => { if (!b.matches(':hover')) b.classList.remove('live'); });
+});
+
+// Opening a block: it grows to fill the window, then the site loads behind it.
+let opening = null;
+const reset = () => { opening?.remove(); opening = null; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.block');
+  if (!b || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
+  e.preventDefault();
+  if (opening) return;
+  const r = b.getBoundingClientRect();
+  const c = opening = b.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  c.setAttribute('aria-hidden', 'true');
+  c.tabIndex = -1;
+  c.classList.add('opening', 'live');
+  Object.assign(c.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.append(c);
+  c.getBoundingClientRect();
+  c.classList.add('full');
+  Object.assign(c.style, { left: 0, top: 0, width: '100%', height: '100%' });
+  setTimeout(() => { if (opening === c) location.href = b.href; }, 540);
+});
+// Coming back with the back button, or a load that never happens, returns to the wall.
+addEventListener('pageshow', reset);
+addEventListener('keydown', e => { if (e.key === 'Escape' && opening) { window.stop(); reset(); } });
+</script>
+</body>
+</html>
